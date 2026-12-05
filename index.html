@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="si" data-lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seva Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+Sinhala:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- base tokens (Sinhala = default look) ---------- */
+:root{--bg:#f7f8fb;--card:#fff;--ink:#1d2433;--mute:#5d6678;--line:#dfe3ec;
+--brand:#2848c8;--brand-ink:#fff;--accent:#ffb020;
+--font:"Inter","Noto Sans Sinhala","Noto Sans Tamil","Iskoola Pota","Latha",system-ui,-apple-system,"Segoe UI",sans-serif;
+--lh:1.55;--h1w:800;--h1ls:-.025em;--h1lh:1.15;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+/* same look in every language; only the font order and line height adapt to the script */
+html[data-lang="si"]{--font:"Inter","Noto Sans Sinhala","Iskoola Pota",system-ui,sans-serif;--lh:1.7;--h1lh:1.4;--h1ls:0}
+html[data-lang="ta"]{--font:"Inter","Noto Sans Tamil","Latha",system-ui,sans-serif;--lh:1.8;--h1lh:1.5;--h1ls:0}
+@media (prefers-color-scheme:dark){
+:root{--bg:#0f1220;--card:#181c30;--ink:#eef1f6;--mute:#9aa4b5;--line:#2b3150;--brand:#93a8ff;--brand-ink:#0b1230;--accent:#ffc247}
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/var(--lh) var(--font)}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0 0}
+.logo{font-weight:700;font-size:20px;color:var(--brand)}
+.lang{display:flex;gap:6px}
+.lang button{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:5px 11px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;line-height:1.5}
+.lang button[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* ---------- home ---------- */
+.hero{padding:22px 0 6px}
+h1{font-size:34px;line-height:var(--h1lh);margin:6px 0 10px;font-weight:var(--h1w);letter-spacing:var(--h1ls)}
+html[data-lang="si"] h1,html[data-lang="ta"] h1{font-size:29px}
+.lead{color:var(--mute);margin:0 0 18px}
+.btns{display:grid;gap:10px}
+.btn{display:block;text-align:center;border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;background:var(--brand);color:var(--brand-ink)}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+h2{font-size:21px;margin:32px 0 4px;font-weight:700}
+.sub{color:var(--mute);font-size:14px;margin:0 0 12px}
+.find{display:grid;gap:10px}
+.find a{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;color:inherit;text-decoration:none}
+.find a:active{border-color:var(--brand)}
+.find .ic{font-size:30px;line-height:1}
+.find .tx{flex:1}
+.find b{display:block}
+.find span.s{color:var(--mute);font-size:14px}
+.find .go{font-size:20px;color:var(--brand);font-weight:700}
+.near{margin:12px 0 0;color:var(--mute);font-size:14px;text-align:center}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px 12px 52px;margin-bottom:10px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#1d2433;font-weight:700;display:grid;place-items:center;line-height:1}
+footer{margin:34px 0 24px;color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+
+/* ---------- sub pages ---------- */
+.back{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0;padding:6px 0;border:0;background:none;color:var(--brand);font:inherit;font-weight:600;cursor:pointer}
+.pg-title{font-size:26px;margin:4px 0 2px;font-weight:var(--h1w);letter-spacing:var(--h1ls);line-height:var(--h1lh)}
+
+/* form page: compact so it fits one screen */
+form{display:grid;grid-template-columns:1fr 1fr;gap:9px 10px;margin-top:10px}
+.full{grid-column:1/-1}
+#g-cat,#g-job,#g-student{display:contents}
+label{display:grid;gap:3px;font-weight:600;font-size:14px;line-height:1.4}
+input,select,textarea{font:inherit;font-size:15px;padding:9px 11px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:100%;line-height:1.4}
+textarea{min-height:64px;height:64px;resize:none}
+.note{color:var(--mute);font-size:12.5px;line-height:1.5;margin:0}
+.err{color:#dc2626;font-size:14px;margin:0;min-height:0}
+.err:empty{display:none}
+#f.student #ltown{grid-column:1/-1}
+
+/* list page */
+.items{display:grid;gap:8px;margin-top:12px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font:inherit;color:var(--ink);cursor:pointer}
+.item:active{border-color:var(--brand)}
+.item i{font-style:normal;color:var(--brand);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+  <div class="logo">🛠️ <span data-i="logo"></span></div>
+  <div class="lang" role="group" aria-label="Language">
+    <button data-lang="si">සිංහල</button><button data-lang="en">English</button><button data-lang="ta">தமிழ்</button>
+  </div>
+</div>
+
+<!-- ===== HOME ===== -->
+<main id="v-home">
+  <section class="hero">
+    <h1 data-i="h1"></h1>
+    <p class="lead" data-i="lead"></p>
+    <div class="btns">
+      <a class="btn" href="#need" data-i="b_need"></a>
+      <a class="btn alt" href="#offer" data-i="b_offer"></a>
+      <a class="btn alt" href="#student" data-i="b_student"></a>
+    </div>
+  </section>
+
+  <h2 data-i="h_find"></h2>
+  <p class="sub" data-i="find_sub"></p>
+  <div class="find">
+    <a href="#tutors"><span class="ic">📚</span><span class="tx"><b data-i="k_tutors"></b><span class="s" data-i="k_tutors_s"></span></span><span class="go">↗</span></a>
+    <a href="#homeservices"><span class="ic">🛠️</span><span class="tx"><b data-i="k_home"></b><span class="s" data-i="k_home_s"></span></span><span class="go">↗</span></a>
+    <a href="#events"><span class="ic">🎉</span><span class="tx"><b data-i="k_events"></b><span class="s" data-i="k_events_s"></span></span><span class="go">↗</span></a>
+  </div>
+  <p class="near" data-i="near"></p>
+
+  <h2 data-i="h_how"></h2>
+  <ol class="steps"><li data-i="s1"></li><li data-i="s2"></li><li data-i="s3"></li></ol>
+
+  <footer><div data-i="footer"></div><div><a href="mailto:gallagemoditha@gmail.com" style="color:inherit">gallagemoditha@gmail.com</a> · <a href="https://wa.me/94713197631" style="color:inherit">071 319 7631</a></div></footer>
+</main>
+
+<!-- ===== FORM PAGE (need / offer / student) ===== -->
+<main id="v-form" hidden>
+  <button class="back" type="button" data-back><span>←</span><span data-i="back"></span></button>
+  <h1 class="pg-title" id="ftitle"></h1>
+  <form id="f" novalidate>
+    <label><span data-i="l_name"></span><input id="name" autocomplete="name" data-p="p_name"></label>
+    <label><span data-i="l_phone"></span><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07X XXX XXXX"></label>
+
+    <div id="g-cat">
+      <label class="full"><span data-i="l_cat"></span>
+        <select id="cat"><option data-i="o_c1"></option><option data-i="o_c2"></option><option data-i="o_c3"></option><option data-i="o_c4"></option><option data-i="o_c5"></option></select>
+      </label>
+    </div>
+
+    <div id="g-job">
+      <label class="full"><span data-i="l_when"></span><input id="when" data-p="p_when"></label>
+      <label class="full"><span data-i="l_pay"></span><input id="pay" data-p="p_pay"></label>
+    </div>
+
+    <div id="g-student">
+      <label class="full"><span data-i="l_college"></span><input id="college" data-p="p_college"></label>
+      <label><span data-i="l_field"></span>
+        <select id="field"><option data-i="o_f1"></option><option data-i="o_f2"></option><option data-i="o_f3"></option><option data-i="o_f4"></option><option data-i="o_f5"></option></select>
+      </label>
+      <label><span data-i="l_want"></span>
+        <select id="want"><option data-i="o_w1"></option><option data-i="o_w2"></option><option data-i="o_w3"></option><option data-i="o_w4"></option></select>
+      </label>
+      <label><span data-i="l_days"></span><input id="days" data-p="p_days"></label>
+      <label><span data-i="l_age"></span>
+        <select id="age"><option value="" data-i="o_a0"></option><option value="y" data-i="o_a1"></option><option value="n" data-i="o_a2"></option></select>
+      </label>
+    </div>
+
+    <label id="ltown" class="full"><span data-i="l_town"></span><input id="town" data-p="p_town"></label>
+    <label class="full"><span id="dlabel"></span><textarea id="desc"></textarea></label>
+    <p class="err full" id="err" role="alert"></p>
+    <button type="submit" class="btn full" id="go"></button>
+    <p class="note full" data-i="note"></p>
+  </form>
+</main>
+
+<!-- ===== LIST PAGE (tutors / home services / events) ===== -->
+<main id="v-list" hidden>
+  <button class="back" type="button" data-back><span>←</span><span data-i="back"></span></button>
+  <h1 class="pg-title" id="ltitle"></h1>
+  <p class="sub" data-i="near"></p>
+  <label><span data-i="l_town"></span><input id="ltownin" data-p="p_town" autocomplete="address-level2"></label>
+  <div class="items" id="items"></div>
+</main>
+</div>
+
+<script>
+// WhatsApp number: country code, no "+". Example: 94771234567
+var WHATSAPP_NUMBER = "94713197631";
+var T = {
+si:{logo:"සේවා හබ්",h1:"ඔබට අවශ්‍ය සේවාව, ඔබ ළඟම ඉන්න විශ්වාසවන්ත අයගෙන්",lead:"ගුරුවරු, ගෘහ සේවා, Part-time වැඩ, උත්සව සේවා සහ කුලියට දීම. WhatsApp එකෙන් ඉක්මනින්.",
+b_need:"සේවාවක් ඕන",b_offer:"සේවාවක් සපයන්න",b_student:"සිසුවෙක් (Part-time)",back:"ආපසු",
+h_find:"ඔබට අවශ්‍ය දේ සොයන්න",find_sub:"සේවා සොයන්න",near:"ඔබේ ප්‍රදේශයට ගැළපෙන සේවා",
+k_tutors:"ගුරුවරු",k_tutors_s:"විෂයයන් සහ භාෂා",k_home:"ගෘහ සේවා",k_home_s:"අලුත්වැඩියා සහ නඩත්තු",k_events:"උත්සව සේවා",k_events_s:"ඔබේ අවස්ථාවට ගැළපෙන සේවා",
+h_how:"වැඩ කරන විදිය",s1:"ඉහත බොත්තමක් එබූ පසු ලැබෙන ෆෝම් එක පුරවන්න.",s2:"ඔබේ තොරතුරු සමඟ WhatsApp මැසේජ් එකක් අපිට යනවා.",s3:"අපි ඔබට ගැලපෙන කෙනා ඉක්මනින් සම්බන්ධ කරලා දෙනවා.",
+t_need:"සේවාවක් ඕන",t_offer:"සේවාවක් සපයන්න",t_student:"සිසුවෙක් ලෙස ලියාපදිංචි වෙන්න",
+l_name:"නම",p_name:"ඔබේ නම",l_phone:"දුරකථන අංකය",l_cat:"සේවා වර්ගය",
+o_c1:"ගුරුවරු",o_c2:"ගෘහ සේවා (ප්ලම්බර්, විදුලි ආදිය)",o_c3:"Part-time / දවසේ වැඩ",o_c4:"උත්සව සේවා",o_c5:"කුලියට දීම",
+l_when:"වැඩ කරන දවස සහ වේලාව",p_when:"උදා: ඉරිදා 6pm – 11pm",l_pay:"අවශ්‍ය සංඛ්‍යාව සහ දීමනාව",p_pay:"උදා: 5 දෙනෙක්, පැයකට රු. ...",
+l_college:"ආයතනය / කොලේජ් එක",p_college:"උදා: Hotel School, විශ්වවිද්‍යාලය",l_field:"ඉගෙනුම් ක්ෂේත්‍රය",
+o_f1:"හෝටල් කළමනාකරණය",o_f2:"සංචාරක / Tourism",o_f3:"ව්‍යාපාර / Business",o_f4:"IT",o_f5:"වෙනත්",
+l_want:"කැමති අංශය",o_w1:"හෝටල් / සංචාරක",o_w2:"අවන්හල් / කැෆේ",o_w3:"උත්සව / Events",o_w4:"වෙනත්",
+l_days:"හැකි දවස්",p_days:"උදා: සති අන්ත",l_age:"වයස 18 ට වැඩිද?",o_a0:"තෝරන්න",o_a1:"ඔව්",o_a2:"නැහැ",
+l_town:"දිස්ත්‍රික්කය / නගරය",p_town:"උදා: කොළඹ, ගම්පහ, මහනුවර",
+d_need:"ඔබට අවශ්‍ය දේ කෙටියෙන් කියන්න",dp_need:"උදා: කුස්සියේ ජල කාන්දුවක් හදන්න ඕන",
+d_offer:"ඔබ සපයන සේවාව, අත්දැකීම්, ගාස්තු",dp_offer:"උදා: අවුරුදු 5ක අත්දැකීම් ඇති විදුලි කාර්මික",
+d_student:"අත්දැකීම්, භාෂා හැකියාව, ආදිය",dp_student:"උදා: හෝටලයක intern කළා",
+go_need:"WhatsApp එකෙන් යවන්න",go_reg:"ලියාපදිංචි වෙන්න (WhatsApp)",
+note:"ඔබේ තොරතුරු භාවිතා කරන්නේ සම්බන්ධ කරන්න පමණයි. NIC අංක, බැංකු තොරතුරු මෙතන ලියන්න එපා. Part-time වැඩ අවුරුදු 18 ට වැඩි සිසුන්ට පමණයි.",
+footer:"© සේවා හබ් · ඔබේ ප්‍රදේශයේ සේවා සපයන්නන් සමඟ ඔබව සම්බන්ධ කරයි.",
+e_req:"කරුණාකර නම, දුරකථන අංකය සහ ප්‍රදේශය පුරවන්න.",e_phone:"දුරකථන අංකය නිවැරදි දැයි පරීක්ෂා කරන්න.",e_age:"මේ සේවාව අවුරුදු 18 ට වැඩි සිසුන්ට පමණයි.",
+m_need:"සේවාවක් ඕන",m_offer:"සේවා සපයන්නෙක් ලෙස ලියාපදිංචිය",m_student:"සිසුවෙක් ලෙස ලියාපදිංචිය",m_details:"විස්තර"},
+en:{logo:"Seva Hub",h1:"The service you need, from trusted people near you",lead:"Tutors, home services, part-time work, event services and rentals. Fast, through WhatsApp.",
+b_need:"I need a service",b_offer:"Offer a service",b_student:"Student (part-time)",back:"Back",
+h_find:"Find what you need",find_sub:"Browse services",near:"Services that match your area",
+k_tutors:"Tutors",k_tutors_s:"Subjects and languages",k_home:"Home services",k_home_s:"Repairs and maintenance",k_events:"Event services",k_events_s:"Services for your occasion",
+h_how:"How it works",s1:"Tap a button above and fill in the form that opens.",s2:"A WhatsApp message with your details comes to us.",s3:"We quickly connect you with a suitable match.",
+t_need:"I need a service",t_offer:"Offer a service",t_student:"Student registration",
+l_name:"Name",p_name:"Your name",l_phone:"Phone number",l_cat:"Service type",
+o_c1:"Tutors",o_c2:"Home services (plumber, electrician, etc.)",o_c3:"Part-time / day jobs",o_c4:"Event services",o_c5:"Rentals",
+l_when:"Work day and time",p_when:"e.g. Sunday 6pm – 11pm",l_pay:"Number of people and pay",p_pay:"e.g. 5 people, Rs. ... per hour",
+l_college:"Institute / college",p_college:"e.g. Hotel School, university",l_field:"Field of study",
+o_f1:"Hotel management",o_f2:"Tourism",o_f3:"Business",o_f4:"IT",o_f5:"Other",
+l_want:"Preferred sector",o_w1:"Hotel / tourism",o_w2:"Restaurant / cafe",o_w3:"Events",o_w4:"Other",
+l_days:"Available days",p_days:"e.g. weekends",l_age:"Over 18?",o_a0:"Select",o_a1:"Yes",o_a2:"No",
+l_town:"District / town",p_town:"e.g. Colombo, Gampaha, Kandy",
+d_need:"Briefly tell us what you need",dp_need:"e.g. Need to fix a water leak in the kitchen",
+d_offer:"The service you offer, experience, charges",dp_offer:"e.g. Electrician with 5 years of experience",
+d_student:"Experience, language skills, etc.",dp_student:"e.g. Did an internship at a hotel",
+go_need:"Send via WhatsApp",go_reg:"Register (WhatsApp)",
+note:"Your details are used only to connect you. Do not enter NIC numbers or bank details here. Part-time work is for students over 18 only.",
+footer:"© Seva Hub · Connecting you with service providers in your area.",
+e_req:"Please fill in your name, phone number and area.",e_phone:"Please check the phone number.",e_age:"This service is for students over 18 only.",
+m_need:"Need a service",m_offer:"Service provider registration",m_student:"Student registration",m_details:"Details"},
+ta:{logo:"சேவா ஹப்",h1:"உங்களுக்குத் தேவையான சேவை, உங்கள் அருகிலுள்ள நம்பகமானவர்களிடமிருந்து",lead:"ஆசிரியர்கள், வீட்டுச் சேவைகள், பகுதிநேர வேலை, நிகழ்வுச் சேவைகள் மற்றும் வாடகை. WhatsApp மூலம் விரைவாக.",
+b_need:"சேவை தேவை",b_offer:"சேவை வழங்குங்கள்",b_student:"மாணவர் (பகுதிநேரம்)",back:"பின்செல்",
+h_find:"உங்களுக்குத் தேவையானதைத் தேடுங்கள்",find_sub:"சேவைகளைத் தேடுங்கள்",near:"உங்கள் பகுதிக்குப் பொருத்தமான சேவைகள்",
+k_tutors:"ஆசிரியர்கள்",k_tutors_s:"பாடங்களும் மொழிகளும்",k_home:"வீட்டுச் சேவைகள்",k_home_s:"பழுது பார்ப்பும் பராமரிப்பும்",k_events:"நிகழ்வுச் சேவைகள்",k_events_s:"உங்கள் நிகழ்வுக்கு ஏற்ற சேவைகள்",
+h_how:"எப்படி செயல்படுகிறது",s1:"மேலே உள்ள பொத்தானைத் தொட்டு, திறக்கும் படிவத்தை நிரப்பவும்.",s2:"உங்கள் விவரங்களுடன் WhatsApp செய்தி எங்களுக்கு வரும்.",s3:"உங்களுக்குப் பொருத்தமானவரை நாங்கள் விரைவாக இணைத்து வைப்போம்.",
+t_need:"சேவை தேவை",t_offer:"சேவை வழங்குங்கள்",t_student:"மாணவர் பதிவு",
+l_name:"பெயர்",p_name:"உங்கள் பெயர்",l_phone:"தொலைபேசி எண்",l_cat:"சேவை வகை",
+o_c1:"ஆசிரியர்கள்",o_c2:"வீட்டுச் சேவைகள் (குழாய், மின்சாரம் போன்றவை)",o_c3:"பகுதிநேர / நாள் வேலை",o_c4:"நிகழ்வுச் சேவைகள்",o_c5:"வாடகைக்கு விடுதல்",
+l_when:"வேலை நாள் மற்றும் நேரம்",p_when:"எ.கா: ஞாயிறு 6pm – 11pm",l_pay:"தேவையான எண்ணிக்கை மற்றும் கட்டணம்",p_pay:"எ.கா: 5 பேர், மணிக்கு ரூ. ...",
+l_college:"நிறுவனம் / கல்லூரி",p_college:"எ.கா: Hotel School, பல்கலைக்கழகம்",l_field:"படிக்கும் துறை",
+o_f1:"ஹோட்டல் மேலாண்மை",o_f2:"சுற்றுலா",o_f3:"வணிகம்",o_f4:"IT",o_f5:"மற்றவை",
+l_want:"விரும்பும் துறை",o_w1:"ஹோட்டல் / சுற்றுலா",o_w2:"உணவகம் / கஃபே",o_w3:"நிகழ்வுகள்",o_w4:"மற்றவை",
+l_days:"கிடைக்கும் நாட்கள்",p_days:"எ.கா: வார இறுதி",l_age:"வயது 18-க்கு மேலா?",o_a0:"தேர்ந்தெடுக்கவும்",o_a1:"ஆம்",o_a2:"இல்லை",
+l_town:"மாவட்டம் / நகரம்",p_town:"எ.கா: கொழும்பு, கம்பஹா, கண்டி",
+d_need:"உங்களுக்கு என்ன தேவை என்று சுருக்கமாக எழுதவும்",dp_need:"எ.கா: சமையலறையில் நீர்க் கசிவைச் சரி செய்ய வேண்டும்",
+d_offer:"நீங்கள் வழங்கும் சேவை, அனுபவம், கட்டணம்",dp_offer:"எ.கா: 5 ஆண்டு அனுபவமுள்ள மின்சாரத் தொழிலாளி",
+d_student:"அனுபவம், மொழித் திறன் போன்றவை",dp_student:"எ.கா: ஹோட்டலில் பயிற்சி பெற்றேன்",
+go_need:"WhatsApp மூலம் அனுப்பு",go_reg:"பதிவு செய்ய (WhatsApp)",
+note:"உங்கள் தகவல் தொடர்பு ஏற்படுத்த மட்டுமே பயன்படுத்தப்படும். அடையாள அட்டை எண், வங்கி விவரங்களை இங்கே எழுத வேண்டாம். பகுதிநேர வேலை 18 வயதுக்கு மேற்பட்ட மாணவர்களுக்கு மட்டும்.",
+footer:"© சேவா ஹப் · உங்கள் பகுதியில் உள்ள சேவை வழங்குபவர்களுடன் இணைக்கிறது.",
+e_req:"பெயர், தொலைபேசி எண் மற்றும் பகுதியை நிரப்பவும்.",e_phone:"தொலைபேசி எண்ணைச் சரிபார்க்கவும்.",e_age:"இந்தச் சேவை 18 வயதுக்கு மேற்பட்ட மாணவர்களுக்கு மட்டும்.",
+m_need:"சேவை தேவை",m_offer:"சேவை வழங்குபவர் பதிவு",m_student:"மாணவர் பதிவு",m_details:"விவரங்கள்"}
+};
+
+// Items shown on each service page: [Sinhala, English, Tamil]
+var CATS = {
+tutors:{t:"k_tutors",items:[
+ ["O/L","O/L","O/L"],["A/L","A/L","A/L"],["IGCSE / Edexcel","IGCSE / Edexcel","IGCSE / Edexcel"],
+ ["ගණිතය","Maths","கணிதம்"],["විද්‍යාව","Science","அறிவியல்"],["ඉංග්‍රීසි","English","ஆங்கிலம்"],
+ ["ICT","ICT","ICT"],["භාෂා (ජපන්, කොරියන් ආදිය)","Languages (Japanese, Korean, etc.)","மொழிகள் (ஜப்பானிய, கொரிய போன்றவை)"]]},
+homeservices:{t:"k_home",items:[
+ ["ප්ලම්බර්","Plumber","குழாய்ப் பணியாளர்"],["විදුලි කාර්මික","Electrician","மின்சாரத் தொழிலாளி"],
+ ["AC අලුත්වැඩියා","AC repair","AC பழுது பார்த்தல்"],["පින්තාරු","Painting","வர்ணம் பூசுதல்"],
+ ["වඩු කාර්මික","Carpenter","தச்சர்"],["පිරිසිදු කිරීම","Cleaning","துப்புரவு"],["උද්‍යාන නඩත්තුව","Gardening","தோட்டப் பராமரிப்பு"]]},
+events:{t:"k_events",items:[
+ ["ඡායාරූප","Photography","புகைப்படம்"],["කේක්","Cakes","கேக்"],["සැරසිලි","Decoration","அலங்காரம்"],
+ ["DJ / සංගීත","DJ / Music","DJ / இசை"],["ආහාර සපයන්නන්","Catering","உணவு வழங்குநர்"],["මනාලියන් සැරසීම","Bridal makeup","மணப்பெண் அலங்காரம்"]]}
+};
+var MODES = ["need","offer","student"];
+var LI = {si:0,en:1,ta:2};
+
+var $ = function(id){return document.getElementById(id);};
+var lang = "si", mode = "need", listKey = null;
+try{ var sv = localStorage.getItem("seva_lang"); if(sv && T[sv]) lang = sv; }catch(e){}
+function show(id, on){ $(id).style.display = on ? "contents" : "none"; }
+
+function route(){
+  var h = location.hash.replace("#","");
+  var home = $("v-home"), form = $("v-form"), list = $("v-list");
+  home.hidden = form.hidden = list.hidden = true;
+  if(MODES.indexOf(h) > -1){ mode = h; form.hidden = false; }
+  else if(CATS[h]){ listKey = h; list.hidden = false; }
+  else { home.hidden = false; }
+  render();
+  window.scrollTo(0,0);
+}
+
+function render(){
+  var d = T[lang];
+  var h = document.documentElement;
+  h.lang = lang; h.setAttribute("data-lang", lang);
+  document.title = d.logo;
+  document.querySelectorAll("[data-i]").forEach(function(el){ el.textContent = d[el.getAttribute("data-i")]; });
+  document.querySelectorAll("[data-p]").forEach(function(el){ el.placeholder = d[el.getAttribute("data-p")]; });
+  document.querySelectorAll("[data-lang]").forEach(function(b){ if(b.tagName==="BUTTON") b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang); });
+
+  // form page
+  var isPT = $("cat").selectedIndex === 2;
+  show("g-cat", mode !== "student");
+  show("g-job", mode === "need" && isPT);
+  show("g-student", mode === "student");
+  $("f").className = mode === "student" ? "student" : "";
+  $("ftitle").textContent = d["t_"+mode];
+  $("dlabel").textContent = d["d_"+mode];
+  $("desc").placeholder = d["dp_"+mode];
+  $("go").textContent = mode === "need" ? d.go_need : d.go_reg;
+  $("err").textContent = "";
+
+  // list page
+  if(!$("v-list").hidden && listKey){
+    var c = CATS[listKey], i = LI[lang];
+    $("ltitle").textContent = d[c.t];
+    var box = $("items"); box.innerHTML = "";
+    c.items.forEach(function(it){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "item";
+      var s = document.createElement("span"); s.textContent = it[i];
+      var a = document.createElement("i"); a.textContent = "↗";
+      b.appendChild(s); b.appendChild(a);
+      b.addEventListener("click", function(){
+        var town = $("ltownin").value.trim() || "-";
+        var msg = d.m_need + "\n" + d.l_cat + ": " + d[c.t] + " – " + it[i] + "\n" + d.l_town + ": " + town;
+        openWA(msg);
+      });
+      box.appendChild(b);
+    });
+  }
+}
+function openWA(msg){
+  window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+}
+
+document.querySelectorAll("button[data-lang]").forEach(function(b){
+  b.addEventListener("click", function(){
+    lang = b.getAttribute("data-lang");
+    try{ localStorage.setItem("seva_lang", lang); }catch(e){}
+    render();
+  });
+});
+document.querySelectorAll("[data-back]").forEach(function(b){
+  b.addEventListener("click", function(){ location.hash = ""; if(!location.hash) route(); });
+});
+window.addEventListener("hashchange", route);
+$("cat").addEventListener("change", render);
+
+$("f").addEventListener("submit", function(e){
+  e.preventDefault();
+  var d = T[lang];
+  var name = $("name").value.trim(), phone = $("phone").value.trim(), town = $("town").value.trim();
+  if(!name || !phone || !town){ $("err").textContent = d.e_req; return; }
+  if(phone.replace(/\D/g,"").length < 9){ $("err").textContent = d.e_phone; return; }
+  var v = function(id){ return $(id).value.trim() || "-"; };
+  var sel = function(id){ var s = $(id); return s.options[s.selectedIndex].text; };
+  var line = function(k, val){ return "\n" + d[k] + ": " + val; };
+  var msg;
+  if(mode === "student"){
+    if($("age").value !== "y"){ $("err").textContent = d.e_age; return; }
+    msg = d.m_student + line("l_name",name) + line("l_phone",phone) + line("l_college",v("college")) + line("l_field",sel("field")) + line("l_want",sel("want")) + line("l_days",v("days")) + line("l_town",town) + line("m_details",v("desc"));
+  } else {
+    msg = d["m_"+mode] + line("l_name",name) + line("l_phone",phone) + line("l_cat",sel("cat")) + line("l_town",town);
+    if(mode === "need" && $("cat").selectedIndex === 2){ msg += line("l_when",v("when")) + line("l_pay",v("pay")); }
+    msg += line("m_details",v("desc"));
+  }
+  $("err").textContent = "";
+  openWA(msg);
+});
+route();
+</script>
+</body>
+</html>
